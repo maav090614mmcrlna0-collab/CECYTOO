@@ -1,0 +1,125 @@
+body {
+  background: linear-gradient(180deg, #1d5fd6 0%, #3b7ddd 100%);
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+header {
+  background: linear-gradient(135deg, #0b4ec4, #093b96);
+}
+
+.banner-bienvenida {
+  background: linear-gradient(135deg, #0d6efd 0%, #0a49b8 100%);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+#saludoBienvenida {
+  color: #ffffff;
+}
+
+.banner-subtitulo {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.row > [class*="col-"],
+.d-flex > div,
+.card,
+.card-body,
+.categoria-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.card {
+  border: none;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card p,
+.card h1,
+.card h2,
+.card h3,
+.card h4,
+.card h5,
+.card h6,
+.card span,
+.card div,
+.categoria-card .badge {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+  border: none;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.logo-institucional-img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.mascota-cesito-img {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.categoria-card-img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+}
+
+.categoria-detalle-img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+}
+
+.estadistica-banner-img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+}
+
+#contenedorOpciones .btn {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  display: block;
+  width: 100%;
+}
+
+#textoPregunta {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+}

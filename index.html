@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CECyTo Vial - Portal del Usuario</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="text-white py-3 shadow-sm mb-4">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <img src="descarga.png" alt="Logo CECYTEM" onerror="this.src='cecyto_policia.jpg'" class="rounded-circle border border-2 border-white logo-institucional-img flex-shrink-0">
+        <h3 class="fw-bold mb-0 text-break"><i class="bi bi-shield-check me-2"></i>CECyTo Vial</h3>
+      </div>
+      <div class="d-flex align-items-center flex-wrap gap-2 min-w-0">
+        <span class="badge bg-light text-primary fs-6 text-break" id="badgeRolActual">Portal del Usuario</span>
+        <button id="btnIrEstadisticasHeader" class="btn btn-sm btn-light text-primary fw-semibold d-none">
+          <i class="bi bi-bar-chart-line me-1"></i> Estadísticas
+        </button>
+        <button id="btnIrAdminHeader" class="btn btn-sm btn-warning fw-semibold d-none">
+          <i class="bi bi-gear-fill me-1"></i> Panel Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+
+    <div id="vistaLogin" class="row justify-content-center">
+      <div class="col-md-5 min-w-0">
+        <div class="card shadow-sm border-0 rounded-4 p-4 bg-white text-center text-break">
+          <div class="mb-3">
+            <img src="cecyto_policia.jpg" alt="Cecyto Policía" onerror="this.src='poli.jpeg'" class="rounded-circle border border-2 border-primary p-1 shadow-sm mascota-cesito-img">
+          </div>
+          <h4 class="fw-bold text-dark mb-3">Iniciar Sesión</h4>
+          <p class="text-muted small">Ingresa tu folio para ingresar al sistema:</p>
+          <div class="mb-3 text-start">
+            <label class="form-label small fw-semibold">Folio</label>
+            <input type="text" id="inputFolio" class="form-control" placeholder="Ej. 1WE3N">
+          </div>
+          <div id="campoContrasenaAdmin" class="mb-3 text-start d-none">
+            <label class="form-label small fw-semibold">Contraseña</label>
+            <input type="password" id="inputContrasenaAdmin" class="form-control" placeholder="Ingresa tu contraseña">
+          </div>
+          <button id="btnValidarFolio" class="btn btn-primary w-100 fw-semibold mb-3">Validar Folio</button>
+          <hr class="text-muted">
+          <p class="small text-muted mb-2">¿Eres nuevo?</p>
+          <button id="btnIrRegistro" class="btn btn-outline-secondary w-100 fw-semibold">Regístrate</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="vistaRegistro" class="row justify-content-center d-none">
+      <div class="col-md-6 min-w-0">
+        <div class="card shadow-sm border-0 rounded-4 p-4 bg-white text-break">
+          <h4 class="fw-bold text-dark mb-1">Registro de Usuario</h4>
+          <p class="text-muted small mb-3">Completa los campos para generar tu folio.</p>
+
+          <form id="registroForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Nombre Completo</label>
+              <input type="text" class="form-control" id="nombre" placeholder="Nombre completo">
+              <div class="invalid-feedback">Ingresa al menos 3 caracteres.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Correo Electrónico</label>
+              <input type="email" class="form-control" id="correo" placeholder="correo@ejemplo.com">
+              <div class="invalid-feedback">Ingresa un correo válido.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Edad</label>
+              <input type="number" class="form-control" id="edad" placeholder="Edad (mínimo 18)">
+              <div class="invalid-feedback">Debes ser mayor o igual a 18 años.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Automóvil</label>
+              <input type="text" class="form-control" id="automovil" placeholder="Tipo de automóvil">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Placas del carro</label>
+              <input type="text" class="form-control" id="placas_carro" placeholder="Ej. NXY-482-A">
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 py-2 fw-bold mb-2">Regístrate</button>
+            <button type="button" id="btnCancelarRegistro" class="btn btn-link w-100 text-muted small">Cancelar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="vistaFolio" class="row justify-content-center d-none">
+      <div class="col-md-5 min-w-0">
+        <div class="card shadow-sm border-0 rounded-4 p-4 bg-white text-center text-break">
+          <h4 class="fw-bold text-dark mb-3">Tu Folio Es:</h4>
+          <div class="display-6 fw-bold text-primary bg-light py-3 rounded-3 mb-4 border text-break" id="txtFolioGenerado">1WE3N</div>
+          <button id="btnVolverInicio" class="btn btn-primary w-100 fw-semibold">Volver a Inicio</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="panelPrincipal" class="d-none">
+
+      <div class="row mb-4">
+        <div class="col-12 min-w-0">
+          <div class="card border-0 shadow-sm rounded-3 p-3 bg-white border-start border-primary border-4 d-flex flex-row align-items-center justify-content-between flex-wrap gap-3 text-break">
+            <div class="d-flex align-items-center min-w-0">
+              <img src="poli.jpeg" alt="Cecyto Policía" onerror="this.src='cecyto_policia.jpg'" class="rounded-circle me-3 border border-2 border-primary flex-shrink-0" style="width: 50px; height: 50px; object-fit: cover;">
+              <div class="min-w-0">
+                <h6 class="fw-bold text-dark mb-0 text-break">Normas y Reglamento Viales de Villa Victoria</h6>
+                <p class="text-muted small mb-0 text-break">Conoce el reglamento municipal y normatividad EDOMEX guiado por Cecyto Policía.</p>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="normas.html" class="btn btn-primary btn-sm px-3 py-2 fw-semibold d-flex align-items-center">
+                Ver Normas <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+              <button id="btnAbrirEstadisticas" class="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold">
+                <i class="bi bi-bar-chart-line me-1"></i> Estadística e Impacto
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-12 min-w-0">
+          <div class="banner-bienvenida shadow-sm rounded-4 p-4 text-break">
+            <div class="d-flex align-items-center justify-content-between gap-3">
+              <div class="min-w-0">
+                <h3 class="fw-bold mb-1 text-break" id="saludoBienvenida">¡Bienvenido al Portal!</h3>
+                <p class="mb-0 small banner-subtitulo text-break">Consulta los reglamentos, categorías de tránsito, mantente al día con las leyes viales y pon a prueba tus conocimientos.</p>
+              </div>
+              <img src="cecyto_policia.jpg" alt="Mascota CECYTO Vial" onerror="this.src='poli.jpeg'" class="rounded-circle border border-3 border-white shadow ms-3 d-none d-sm-block flex-shrink-0 mascota-cesito-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 min-w-0">
+          <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white text-break">
+            <div class="card-body">
+              <h6 class="fw-bold text-primary mb-3"><i class="bi bi-star-fill text-warning me-2"></i>Mis Reglamentos Fav</h6>
+              <div id="contenedorFavs" class="text-break">
+                <span class="badge bg-secondary mb-2 text-break" id="cantFavs">0 Guardados</span>
+                <div class="text-muted small text-break">Sin favoritos.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white text-break">
+            <div class="card-body">
+              <h6 class="fw-bold text-primary mb-3"><i class="bi bi-journal-text me-2"></i>Actualizaciones de ley</h6>
+              <div id="contenedorActualizacionesLey" class="small text-muted text-break">
+                <p class="mb-1 text-break"><strong>5 de febrero de 2026:</strong> Bando Municipal 2026 de Villa Victoria.</p>
+                <p class="mb-0 text-break"><strong>10 de noviembre de 2025:</strong> Reforma localizada de seguridad vial en EDOMEX.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm rounded-4 bg-white text-break">
+            <div class="card-body text-center">
+              <img src="mal.jpeg" alt="Cecyto diciendo no" onerror="this.src='cecyto_policia.jpg'" class="rounded-3 border mb-2 categoria-card-img">
+              <h6 class="fw-bold text-dark mb-1 text-break">Concientización Vial</h6>
+              <p class="small text-muted mb-0 text-break">Cada decisión al volante protege la vida, la salud y la seguridad de Villa Victoria.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 min-w-0">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h5 class="fw-bold mb-0 text-white text-break">Categorías</h5>
+            <button id="btnCargarCategorias" class="btn btn-sm btn-light text-primary fw-semibold">Cargar Reglamento</button>
+          </div>
+          <div id="contenedorCategorias" class="row g-3 text-break">
+            <div class="col-12 text-center text-white py-4 text-break">Haz clic en cargar reglamento.</div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 min-w-0">
+          <div class="card border-0 shadow-sm rounded-4 text-center p-3 bg-white text-break">
+            <div class="card-body">
+              <i class="bi bi-patch-question fs-1 text-primary mb-2"></i>
+              <h5 class="fw-bold text-break">Módulo de Prueba</h5>
+              <p class="text-muted small text-break">Ponte a prueba, ¿qué tanto sabes?</p>
+              <button id="btnComenzarPrueba" class="btn btn-warning w-100 fw-bold shadow-sm">COMENZAR</button>
+            </div>
+          </div>
+
+          <div id="boxPreguntas" class="card border-0 shadow-sm rounded-4 mt-3 p-3 bg-white d-none text-break">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
+              <h6 class="fw-bold text-dark mb-0 fs-6 text-break">Mis resultados / Ponte a Prueba</h6>
+              <span class="badge bg-primary text-break" id="contadorPregunta">Pregunta 1/5</span>
+            </div>
+
+            <p class="small text-muted fw-semibold mb-3 text-break" id="textoPregunta">Cargando pregunta...</p>
+
+            <div class="d-grid gap-2 text-break" id="contenedorOpciones"></div>
+
+            <div id="resPregunta" class="mt-2 small text-center fw-bold text-break"></div>
+            <button id="btnSiguientePregunta" class="btn btn-sm btn-primary w-100 mt-3 d-none">Siguiente Pregunta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="vistaDetalleCategoria" class="d-none">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h4 class="fw-bold text-white mb-0 text-break">
+          <i class="bi bi-info-circle-fill me-2"></i>Pantalla de Desglose: <span id="detalleEncabezadoCat">Categoría</span>
+        </h4>
+        <button id="btnVolverDesdeDetalle" class="btn btn-light text-primary btn-sm fw-semibold">
+          <i class="bi bi-arrow-left me-1"></i> Volver al Panel
+        </button>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4 text-break">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-5 text-center min-w-0">
+            <img id="detalleImagen" src="cinturon.jpeg" alt="Imagen principal de categoría" onerror="this.src='cecyto_policia.jpg'" class="img-fluid rounded-4 border shadow-sm categoria-detalle-img mb-3">
+            <div class="p-2 bg-light rounded-3 border d-flex align-items-center justify-content-center gap-2">
+              <img id="detalleImagenExtra" src="mal.jpeg" alt="Cecyto diciendo no" onerror="this.src='poli.jpeg'" class="rounded-circle border" style="width: 44px; height: 44px; object-fit: cover;">
+            </div>
+          </div>
+
+          <div class="col-md-7 text-break min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span class="badge bg-primary fs-6 text-break" id="detalleArticulo">Art. --</span>
+              <span class="badge bg-warning text-dark fs-6 text-break" id="detalleMulta">Multa: --</span>
+            </div>
+            <h3 class="fw-bold text-dark mb-3 text-break" id="detalleTitulo">Categoría</h3>
+            <p class="text-secondary mb-3 text-break" id="detalleDescripcion"></p>
+
+            <div class="p-3 bg-light rounded-3 border mb-3">
+              <h6 class="fw-bold text-primary mb-1 text-break"><i class="bi bi-bank me-1"></i>Marco Normativo (EDOMEX y Villa Victoria)</h6>
+              <p class="small text-muted mb-0 text-break" id="detalleFundamento"></p>
+            </div>
+
+            <div class="p-3 bg-light rounded-3 border mb-3">
+              <h6 class="fw-bold text-dark mb-1 text-break"><i class="bi bi-list-check me-1"></i>Obligaciones y Disposiciones Viales</h6>
+              <p class="small text-muted mb-0 text-break" id="detalleObligaciones"></p>
+            </div>
+
+            <div class="p-3 bg-light rounded-3 border mb-4">
+              <h6 class="fw-bold text-success mb-1 text-break"><i class="bi bi-shield-check me-1"></i>Prevención e Importancia del Reglamento</h6>
+              <p class="small text-muted mb-0 text-break" id="detallePrevencion"></p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button id="btnDetalleFavorito" class="btn btn-outline-warning fw-semibold">
+                <i class="bi bi-star me-1"></i> Guardar en Favoritos
+              </button>
+              <button id="btnDetalleVolverAbajo" class="btn btn-primary fw-semibold">
+                Regresar a Categorías
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="vistaEstadisticas" class="d-none">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h4 class="fw-bold text-white mb-0 text-break">
+          <i class="bi bi-bar-chart-line-fill me-2"></i>Estadística e Impacto Vial - Villa Victoria
+        </h4>
+        <button id="btnVolverDesdeEstadisticas" class="btn btn-light text-primary btn-sm fw-semibold">
+          <i class="bi bi-arrow-left me-1"></i> Volver al Panel
+        </button>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-6 min-w-0">
+          <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 text-break">
+            <h5 class="fw-bold text-dark mb-2 text-break">Impacto Social y Seguridad Ciudadana</h5>
+            <p class="small text-muted mb-3 text-break">Las faltas viales afectan la integridad física, el bienestar emocional y la movilidad en Villa Victoria y el Estado de México.</p>
+            <img src="ciclista.jpeg" alt="Seguridad vial en bicicleta" onerror="this.src='cinturon.jpeg'" class="rounded-3 border estadistica-banner-img">
+          </div>
+        </div>
+        <div class="col-md-6 min-w-0">
+          <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 text-break">
+            <h5 class="fw-bold text-dark mb-3 text-break">Volumen Histórico de Faltas por Categoría</h5>
+            <div id="contenedorBarrasEstadistica" class="d-grid gap-3 text-break"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="vistaAdmin" class="d-none">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h4 class="fw-bold text-white mb-0 text-break">
+          <i class="bi bi-shield-lock-fill me-2"></i>Panel de Administrador - CECYTO Vial
+        </h4>
+        <button id="btnVolverDesdeAdmin" class="btn btn-light text-primary btn-sm fw-semibold">
+          <i class="bi bi-arrow-left me-1"></i> Volver al Panel
+        </button>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-6 min-w-0">
+          <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 text-break">
+            <h5 class="fw-bold text-dark mb-3 text-break">Ver los registros (usuarios)</h5>
+            <div id="listaAdminUsuarios" class="small text-muted text-break">Cargando registros...</div>
+          </div>
+        </div>
+        <div class="col-md-6 min-w-0">
+          <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 text-break">
+            <h5 class="fw-bold text-dark mb-3 text-break">Los resultados de las pruebas (evaluaciones)</h5>
+            <div id="listaAdminEvaluaciones" class="small text-muted text-break">Cargando resultados...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-break">
+        <h5 class="fw-bold text-dark mb-3 text-break">Modificar categoría (multa y descripción)</h5>
+        <form id="formModificarCategoria" class="row g-3">
+          <div class="col-md-4 min-w-0">
+            <label class="form-label small fw-semibold">ID de categoría (1 a 10)</label>
+            <input type="number" id="adminCategoriaId" class="form-control" min="1" max="10" required placeholder="Ej. 1">
+          </div>
+          <div class="col-md-4 min-w-0">
+            <label class="form-label small fw-semibold">Nueva multa</label>
+            <input type="text" id="adminCategoriaMulta" class="form-control" required placeholder="Ej. 15 a 25 UMA">
+          </div>
+          <div class="col-md-4 d-flex align-items-end min-w-0">
+            <button type="submit" class="btn btn-primary w-100 fw-semibold">Guardar modificación</button>
+          </div>
+          <div class="col-12 min-w-0">
+            <label class="form-label small fw-semibold">Nueva descripción (opcional)</label>
+            <input type="text" id="adminCategoriaDescripcion" class="form-control" placeholder="Descripción actualizada">
+          </div>
+        </form>
+        <div id="mensajeAdminModificacion" class="mt-2 small fw-semibold text-break"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
