@@ -1,5 +1,5 @@
-const SUPABASE_URL_DIRECTA = "PEGA_AQUI_TU_PROJECT_URL_DE_SUPABASE";
-const SUPABASE_ANON_KEY_DIRECTA = "PEGA_AQUI_TU_ANON_PUBLIC_KEY_DE_SUPABASE";
+const SUPABASE_URL_DIRECTA = "https://qavkpqnwzkirgrzuoaxf.supabase.co";
+const SUPABASE_ANON_KEY_DIRECTA = "sb_publishable_aeEAmomfdC_Yg9EZ79_MCA_jHZgJa2O";
 
 const supabaseCliente = (
   window.supabase &&
